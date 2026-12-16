@@ -16,6 +16,18 @@ class PuppeteerProcessDelegate implements ShouldHandleProcessDelegation
     {
         $class = "Nesk\\Puphpeteer\\Resources\\$className";
 
-        return class_exists($class) ? $class : null;
+        if (class_exists($class)) {
+            return $class;
+        }
+
+        // Since Puppeteer v21 the resources are protocol-specific implementations (CdpPage, BidiBrowser, etc...)
+        // of the documented classes: map them to the resource of the documented class.
+        if (preg_match('/^(?:Cdp|Bidi)(\w+)$/', $className, $matches)) {
+            $class = "Nesk\\Puphpeteer\\Resources\\{$matches[1]}";
+
+            return class_exists($class) ? $class : null;
+        }
+
+        return null;
     }
 }

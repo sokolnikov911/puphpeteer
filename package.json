@@ -1,6 +1,6 @@
 {
   "name": "@nesk/puphpeteer",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "A Puppeteer bridge for PHP, supporting the entire API.",
   "keywords": [
     "php",
@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@nesk/rialto": "^1.2.1",
-    "puppeteer": "~5.5.0"
+    "puppeteer": ">=10.0.0 <27.0.0"
   },
   "devDependencies": {
     "@types/yargs": "^15.0.10",

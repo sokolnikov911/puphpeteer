@@ -62,6 +62,9 @@ class PuppeteerConnectionDelegate extends ConnectionDelegate
      * Checks if a value is an instance of a class. The check must be done with the `[object].constructor.name`
      * property because relying on Puppeteer's constructors isn't viable since the exports aren't constrained by semver.
      *
+     * The whole prototype chain is checked: since Puppeteer v21, `Browser` and `Page` are abstract classes
+     * implemented by protocol-specific ones (`CdpBrowser`, `BidiPage`, etc...).
+     *
      * @protected
      * @param  {*} value
      * @param  {string} className
@@ -69,11 +72,17 @@ class PuppeteerConnectionDelegate extends ConnectionDelegate
      * @see {@link https://github.com/GoogleChrome/puppeteer/issues/3067|Puppeteer's issue about semver on exports}
      */
     isInstanceOf(value, className) {
-        const nonObjectValues = [undefined, null];
+        if (value === undefined || value === null || typeof value !== 'object') {
+            return false;
+        }
 
-        return !nonObjectValues.includes(value)
-            && !nonObjectValues.includes(value.constructor)
-            && value.constructor.name === className;
+        for (let proto = Object.getPrototypeOf(value); proto !== null; proto = Object.getPrototypeOf(proto)) {
+            if (proto.constructor && proto.constructor.name === className) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

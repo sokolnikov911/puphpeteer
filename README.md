@@ -55,7 +55,7 @@ $browser->close();
 
 ## Requirements and installation
 
-This package requires PHP >= 7.3 and Node >= 8.
+This package requires PHP >= 7.3 and Node >= 8. Puppeteer v25+ is published as an ES module only: loading it from PuPHPeteer needs Node >= 22.12 (or >= 20.19), which can `require()` ES modules.
 
 Install it with these two command lines:
 
