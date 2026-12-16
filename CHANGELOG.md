@@ -10,6 +10,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [Unreleased]
 _In progress…_
 
+## [2.1.0] - 2026-12-16
+### Added
+- Support Puppeteer v21 to v26: the protocol-specific classes (`CdpBrowser`, `CdpPage`, `BidiPage`, etc...) map to the documented resources, and launched browsers are closed again when the Node process exits
+
+### Changed
+- Replace the abandoned `vierbergenlars/php-semver` with `composer/semver`
+
 ## [2.0.0] - 2020-12-01
 ### Added
 - Support Puppeteer v5.5

@@ -5,7 +5,7 @@ namespace Nesk\Puphpeteer;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Process\Process;
 use Nesk\Rialto\AbstractEntryPoint;
-use vierbergenlars\SemVer\{version, expression, SemVerException};
+use Composer\Semver\Semver;
 
 /**
  * @property-read mixed devices
@@ -51,18 +51,23 @@ class Puppeteer extends AbstractEntryPoint
         $currentVersion = $this->currentPuppeteerVersion($nodePath);
         $acceptedVersions = $this->acceptedPuppeteerVersion();
 
-        try {
-            $semver = new version($currentVersion);
-            $expression = new expression($acceptedVersions);
-
-            if (!$semver->satisfies($expression)) {
-                $logger->warning(
-                    "The installed version of Puppeteer (v$currentVersion) doesn't match the requirements"
-                    ." ($acceptedVersions), you may encounter issues."
-                );
-            }
-        } catch (SemVerException $exception) {
+        if ($currentVersion === null) {
             $logger->warning("Puppeteer doesn't seem to be installed.");
+
+            return;
+        }
+
+        try {
+            $satisfies = Semver::satisfies($currentVersion, $acceptedVersions);
+        } catch (\UnexpectedValueException $exception) {
+            $satisfies = false;
+        }
+
+        if (!$satisfies) {
+            $logger->warning(
+                "The installed version of Puppeteer (v$currentVersion) doesn't match the requirements"
+                ." ($acceptedVersions), you may encounter issues."
+            );
         }
     }
 
